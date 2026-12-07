@@ -2,11 +2,11 @@
 # Mix = ratio-study r12 minus Georgian: Excellent-Instruct strict English 75% + synthetic EU,
 # 34 languages (the 35-language set without ka), built by data_prep/build_mix_no_georgian.py.
 # Base: openeurollm/prelude-base (main). Hyper-parameters as configs/trl/prelude-ratio-study/r12.yaml.
-# Submit: python scripts/submit.py --config configs/trl/prelude-base-thinkcond/excellent-75pct_synthetic-34lang-noka.yaml
+# Submit: python scripts/submit.py --config configs/trl/prelude-base-thinkcond/excellent-75pct_synthetic-34lang-noka_lr8e-5.yaml
 
 method: sft
 backend: trl
-run_name: prelude-base-sft_en-excellent-instruct-75pct_eu-synthetic-34lang-noka
+run_name: prelude-base-sft_en-excellent-instruct-75pct_eu-synthetic-34lang-noka_lr8e-5
 offline: true
 prefetch_assets: true
 
@@ -111,7 +111,7 @@ slurm:
   gpus_per_node: 4
   cpus_per_task: 80
   wall_time: "08:00:00"
-  job_name: "pb-exc75-syn34"
+  job_name: "pb-exc75-syn34-lr8e-5"
   signal_time_seconds: 300
   max_failures: 3
   modules:

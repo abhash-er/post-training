@@ -2,11 +2,11 @@
 # Mix = ratio-study r02: Dolci-Instruct strict English 75% + synthetic EU, 12 languages
 # (cs de el es fi fr it nl pl ro sv uk; no Georgian). Base: openeurollm/prelude-base (main).
 # Hyper-parameters as the ratio study (configs/trl/prelude-ratio-study/r02.yaml).
-# Submit: python scripts/submit.py --config configs/trl/prelude-base-thinkcond/dolci-75pct_synthetic-12lang.yaml
+# Submit: python scripts/submit.py --config configs/trl/prelude-base-thinkcond/dolci-75pct_synthetic-12lang_lr8e-5.yaml
 
 method: sft
 backend: trl
-run_name: prelude-base-sft_en-dolci-75pct_eu-synthetic-12lang
+run_name: prelude-base-sft_en-dolci-75pct_eu-synthetic-12lang_lr8e-5
 offline: true
 prefetch_assets: true
 
@@ -111,7 +111,7 @@ slurm:
   gpus_per_node: 4
   cpus_per_task: 80
   wall_time: "08:00:00"
-  job_name: "pb-dolci75-syn12"
+  job_name: "pb-dolci75-syn12-lr8e-5"
   signal_time_seconds: 300
   max_failures: 3
   modules:
