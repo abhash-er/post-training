@@ -179,8 +179,10 @@ class TRLBackend(Backend):
         if conditioning.enable:
             if config.method != "sft":
                 raise ValueError("thinking_conditioning requires method=sft.")
-            if config.data.chat_template != "qwen3":
-                raise ValueError("thinking_conditioning requires data.chat_template=qwen3.")
+            if config.data.chat_template not in ("qwen3", "qwen3-upstream"):
+                raise ValueError(
+                    "thinking_conditioning requires data.chat_template=qwen3 or qwen3-upstream."
+                )
 
         if isinstance(config.deepspeed, dict) and "config_path" in config.deepspeed:
             raise ValueError(

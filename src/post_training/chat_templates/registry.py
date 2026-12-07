@@ -67,6 +67,9 @@ CHAT_TEMPLATES: dict[str, str] = {
     "apertus": "apertus.jinja",
     "tulu3": "tulu3.jinja",
     "qwen3": "qwen3.jinja",
+    # Upstream qwen3.jinja as of post-training 9ac9328 (thinking_instruction, no
+    # Dolci functions/function_calls/environment rendering): the template ablation.
+    "qwen3-upstream": "qwen3-upstream.jinja",
 }
 
 
