@@ -14,6 +14,8 @@ from typing import TYPE_CHECKING
 
 import yaml
 
+from post_training.utils.lr_scheduler import validate_lr_scheduler
+
 if TYPE_CHECKING:
     from post_training.config import PostTrainingConfig
 
@@ -216,6 +218,34 @@ class TRLBackend(Backend):
 
         t = config.training
 
+        gc_kwargs = t.gradient_checkpointing_kwargs
+        if gc_kwargs is not None and gc_kwargs.selective_save_modules and not gc_kwargs.selective:
+            raise ValueError(
+                "training.gradient_checkpointing_kwargs.selective_save_modules requires "
+                "selective: true."
+            )
+        if gc_kwargs is not None and gc_kwargs.selective:
+            # Only TRL's SFTTrainer reads the key; the other trainers would send it to
+            # torch.utils.checkpoint, which rejects it.
+            if config.method != "sft":
+                raise ValueError(
+                    "training.gradient_checkpointing_kwargs.selective requires method=sft."
+                )
+            if not t.gradient_checkpointing:
+                raise ValueError(
+                    "training.gradient_checkpointing_kwargs.selective requires "
+                    "training.gradient_checkpointing: true."
+                )
+            if gc_kwargs.use_reentrant:
+                raise ValueError(
+                    "training.gradient_checkpointing_kwargs.selective requires "
+                    "use_reentrant: false."
+                )
+            if gc_kwargs.debug:
+                raise ValueError(
+                    "training.gradient_checkpointing_kwargs.selective requires debug: false."
+                )
+
         if t.effective_batch_size <= 0:
             raise ValueError("training.effective_batch_size must be positive.")
         if t.per_device_train_batch_size <= 0:
@@ -264,6 +294,9 @@ class TRLBackend(Backend):
         if t.num_training_samples is not None:
             if t.num_training_samples <= 0:
                 raise ValueError("training.num_training_samples must be a positive integer.")
+
+        # Needs the validated training length above.
+        validate_lr_scheduler(config)
 
     def generate_run_name(self, config: PostTrainingConfig, timestamp: str) -> str:
         model_short = _shorten_model_name(config.model.name_or_path)
