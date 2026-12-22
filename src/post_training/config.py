@@ -247,6 +247,9 @@ class SlurmConfig:
     max_failures: int = 3
     modules: list[str] = field(default_factory=list)
     module_purge: bool = False
+    # Shell lines run after the modules and before the launcher, e.g. activating a venv on a
+    # cluster without a container (Capella).
+    pre_commands: list[str] = field(default_factory=list)
 
 
 @dataclass

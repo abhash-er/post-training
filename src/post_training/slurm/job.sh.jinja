@@ -38,6 +38,12 @@ module load {{ mod }}
 {% endfor %}
 
 {% endif %}
+{% if pre_commands %}
+# ── Pre-launch shell commands (from slurm.pre_commands) ────────────────────
+{% for cmd in pre_commands %}
+{{ cmd }}
+{% endfor %}
+{% endif %}
 # ── Explicit multi-node setup ──────────────────────────────────────────────
 export MASTER_ADDR=$(scontrol show hostnames $SLURM_JOB_NODELIST | head -n 1)
 export MASTER_PORT=29500

@@ -71,6 +71,7 @@ def render_trl_slurm_script(
         max_failures=config.slurm.max_failures,
         modules=config.slurm.modules,
         module_purge=config.slurm.module_purge,
+        pre_commands=config.slurm.pre_commands,
         run_dir=str(run_dir),
         config_path=config_path,
         tokenize_only=tokenize_only,
