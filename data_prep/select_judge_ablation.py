@@ -14,7 +14,7 @@ time, like the real-data arm). Output rows use the loc_full.kept.jsonl layout th
 """
 import json, os, random, sys, time
 
-ROOT = "/gpfs/scratch/ehpc532/eit234648"
+ROOT = os.environ.get("PRS_ROOT", "/gpfs/scratch/ehpc532/eit234648")
 JUDGED = f"{ROOT}/oellm_production_35lang/outputs/judged_judge.jsonl"
 GEN = f"{ROOT}/oellm_production_35lang/outputs/loc_gen.jsonl"
 OUT = f"{ROOT}/datasets/prelude_ratio_study/judge_ablation"

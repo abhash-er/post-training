@@ -19,6 +19,8 @@ import build_mixes as bm  # noqa: E402
 
 D = f"{bm.ROOT}/datasets/prelude_ratio_study/judge_ablation"
 ARMS = ["nojudge", "rejected", "strict"]
+EU35 = ("bg bs ca cs da de el es et eu fi fr ga gl hr hu is it ka lt lv mk mt nl no pl pt ro sk sl sq sr sv tr uk").split()
+assert len(EU35) == 35
 
 
 def rows_of(arm, lang):
@@ -57,8 +59,7 @@ def build_mix(name, english, share, prefix, langs, cap):
 
 
 def main():
-    eu35 = sorted(os.path.basename(d) for d in glob.glob(f"{bm.ROOT}/hf_release/synthgen-35lang-if/data/*"))
-    assert len(eu35) == 35, eu35
+    eu35 = EU35
     cap = min(bm.ENGLISH_CAP, pq.read_metadata(f"{bm.OUT}/pools/dolci_en.parquet").num_rows)
     with multiprocessing.Pool(int(os.environ.get("SLURM_CPUS_PER_TASK", "40"))) as pool:
         for arm in ARMS:

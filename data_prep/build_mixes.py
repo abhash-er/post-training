@@ -32,7 +32,7 @@ import pyarrow.parquet as pq
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 from post_training.chat_templates.registry import get_chat_template  # noqa: E402
 
-ROOT = "/gpfs/scratch/ehpc532/eit234648"
+ROOT = os.environ.get("PRS_ROOT", "/gpfs/scratch/ehpc532/eit234648")  # Capella: $WS/prelude_ratio_study/data
 DS = f"{ROOT}/datasets"
 TOK = f"{ROOT}/models/openeurollm/tokenizer-256k-qwen3-tokens"
 OUT = f"{ROOT}/datasets/prelude_ratio_study"
