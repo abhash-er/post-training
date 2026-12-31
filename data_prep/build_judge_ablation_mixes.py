@@ -76,7 +76,7 @@ def main():
             print(f"smoke: {arm} mix over {len(langs)} non-empty languages", flush=True)
         if os.path.exists(f"{bm.OUT}/mixes/{name}.parquet"):
             print(f"{name}: already built", flush=True); continue
-        print(build_mix(name, "excellent_instruct", 0.75, f"synthetic_{arm}", eu35, cap), flush=True)
+        print(build_mix(name, "excellent_instruct", 0.75, f"synthetic_{arm}{SUFFIX}", langs, cap), flush=True)
     # pool sizes vs target, for the paper's appendix
     report = {}
     for arm in ARMS:
