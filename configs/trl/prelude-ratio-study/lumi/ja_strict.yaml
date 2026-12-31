@@ -112,7 +112,7 @@ slurm:
   gpus_per_node: 8
   cpus_per_task: 56
   mem: "256G"
-  wall_time: "24:00:00"
+  wall_time: "36:00:00"   # ~95 s/step on 1 node in the smoke -> ~24 s/step on 4 nodes, ~19 h for 2 epochs
   job_name: "ja-strict-prelude-sft"
   signal_time_seconds: 300
   max_failures: 3
