@@ -70,6 +70,10 @@ def main():
                 bm.build_pool(f"synthetic_{arm}{SUFFIX}/{lang}", rows_of(arm, lang), pool)
     for arm in ARMS:
         name = f"prelude-base-sft_en-excellent-instruct-75pct_eu-synthetic-35lang-{arm}{SUFFIX}"
+        langs = eu35
+        if SMOKE:  # the smoke sample covers only the first languages of loc_gen; skip empty pools
+            langs = [l for l in eu35 if pq.read_metadata(f"{bm.OUT}/pools/synthetic_{arm}{SUFFIX}/{l}.parquet").num_rows > 0]
+            print(f"smoke: {arm} mix over {len(langs)} non-empty languages", flush=True)
         if os.path.exists(f"{bm.OUT}/mixes/{name}.parquet"):
             print(f"{name}: already built", flush=True); continue
         print(build_mix(name, "excellent_instruct", 0.75, f"synthetic_{arm}", eu35, cap), flush=True)
