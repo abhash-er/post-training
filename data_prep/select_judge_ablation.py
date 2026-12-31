@@ -15,7 +15,9 @@ time, like the real-data arm). Output rows use the loc_full.kept.jsonl layout th
 import json, os, random, sys, time
 
 ROOT = os.environ.get("PRS_ROOT", "/gpfs/scratch/ehpc532/eit234648")
-JUDGED = f"{ROOT}/oellm_production_35lang/outputs/judged_judge.jsonl"
+# The complete judge file (7.04M rows, 7,037,796 ids) is the one written by the MN5 backlog pass in the *_sup
+# output dir; the main dir only holds the 4.31M judgments made on LUMI.
+JUDGED = f"{ROOT}/oellm_production_35lang_sup/outputs/judged_judge.jsonl"
 GEN = f"{ROOT}/oellm_production_35lang/outputs/loc_gen.jsonl"
 # JA_SMOKE=1: tiny run for a debug-queue test (first GEN_LINES of loc_gen, 300 rows per language and arm,
 # separate output dir); the pools are then far below target and only exercise the code path.
