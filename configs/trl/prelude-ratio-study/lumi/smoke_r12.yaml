@@ -27,7 +27,7 @@ model:
   tokenizer_revision: "qwen3-tokens"
 
 training:
-  num_train_epochs: 2
+  num_train_epochs: null   # exactly one length setting: 20 steps
   max_steps: 20
   num_training_samples: null
   num_training_tokens: null
