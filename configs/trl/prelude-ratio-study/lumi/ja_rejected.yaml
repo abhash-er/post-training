@@ -12,7 +12,7 @@ offline: true
 prefetch_assets: true
 
 container:
-  image: /pfs/lustrep3/scratch/project_465002530/containers/post-training-rocm7.2.4-py3.12-torch2.9.1-trl1.7.0-olmo-patched.sif
+  image: /pfs/lustrep3/scratch/project_465002530/containers/post-training-rocm7.2.4-py3.12-torch2.9.1-trl1.7.0-olmo-patched-deepspeedv0.19.3.sif
   path: "/opt/venv/bin:/opt/rocm/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   bind_mounts:
     - /pfs/lustrep1/scratch/project_462001516
