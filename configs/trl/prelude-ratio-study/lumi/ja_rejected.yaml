@@ -61,7 +61,7 @@ data:
   seed: 42
   datasets:
     - name: "ja_rejected"
-      path: "/pfs/lustrep1/scratch/project_462001516/abhasjha/prelude_ratio_study/data/mixes/prelude-base-sft_en-excellent-instruct-75pct_eu-synthetic-35lang-rejected.parquet"
+      path: "/pfs/lustrep1/scratch/project_462001516/abhasjha/prelude-sft-ablations/data/mixes/prelude-base-sft_en-excellent-instruct-75pct_eu-synthetic-35lang-rejected.parquet"
       split: "train"
       weight: 1.0
       transform: null
@@ -120,5 +120,5 @@ debug:
   enabled: false
   override_existing: false
 paths:
-  output_base: "outputs"
-  debug_base: "outputs/debug"
+  output_base: "/pfs/lustrep1/scratch/project_462001516/abhasjha/prelude-sft-ablations/runs"
+  debug_base: "/pfs/lustrep1/scratch/project_462001516/abhasjha/prelude-sft-ablations/runs/debug"
