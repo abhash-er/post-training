@@ -16,6 +16,9 @@ container:
   bind_mounts:
     - /pfs/lustrep1/scratch/project_462001516
     - /pfs/lustrep3/scratch/project_465002530
+    - /var/spool/slurmd          # LUMI docs: minimum binds for RCCL/Slingshot inside singularity
+    - /opt/cray
+    - /usr/lib64/libcxi.so.1
   env_file: env/lumi.env
 
 model:
