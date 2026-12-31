@@ -15,6 +15,7 @@ container:
   image: /pfs/lustrep3/scratch/project_465002530/containers/post-training-rocm7.2.4-py3.12-torch2.9.1-trl1.7.0-olmo-patched.sif
   path: "/opt/venv/bin:/opt/rocm/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   bind_mounts:
+    - /pfs/lustrep3/scratch/project_462001516
     - /pfs/lustrep3/scratch/project_465002530
   env_file: env/lumi.env
 
@@ -60,7 +61,7 @@ data:
   seed: 42
   datasets:
     - name: "ja_strict"
-      path: "/pfs/lustrep3/scratch/project_465002530/abhasjha/prelude_ratio_study/data/mixes/prelude-base-sft_en-excellent-instruct-75pct_eu-synthetic-35lang-strict.parquet"
+      path: "/pfs/lustrep3/scratch/project_462001516/abhasjha/prelude_ratio_study/data/mixes/prelude-base-sft_en-excellent-instruct-75pct_eu-synthetic-35lang-strict.parquet"
       split: "train"
       weight: 1.0
       transform: null
@@ -101,7 +102,7 @@ logging:
   include_num_input_tokens_seen: "non_padding"
 
 slurm:
-  account: "project_465002530"
+  account: "project_462001516"
   partition: "standard-g"          # tokenize-only smoke on dev-g (3 h max)
   qos: null
   num_nodes: 4
