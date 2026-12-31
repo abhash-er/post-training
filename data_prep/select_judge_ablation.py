@@ -17,7 +17,11 @@ import json, os, random, sys, time
 ROOT = os.environ.get("PRS_ROOT", "/gpfs/scratch/ehpc532/eit234648")
 JUDGED = f"{ROOT}/oellm_production_35lang/outputs/judged_judge.jsonl"
 GEN = f"{ROOT}/oellm_production_35lang/outputs/loc_gen.jsonl"
-OUT = f"{ROOT}/datasets/prelude_ratio_study/judge_ablation"
+# JA_SMOKE=1: tiny run for a debug-queue test (first GEN_LINES of loc_gen, 300 rows per language and arm,
+# separate output dir); the pools are then far below target and only exercise the code path.
+SMOKE = os.environ.get("JA_SMOKE") == "1"
+OUT = f"{ROOT}/datasets/prelude_ratio_study/judge_ablation" + ("_smoke" if SMOKE else "")
+GEN_LINES = 1_500_000 if SMOKE else None
 SEED = 1234
 CAP = 1_936_222                      # rows per run (the study's cap)
 TARGET = -(-round(CAP * 0.25) // 35)  # EU rows per language at 75% English (13,831)
@@ -43,7 +47,7 @@ def main():
     by_lang = {}
     for i, l in lang_of.items():
         by_lang.setdefault(l, []).append(i)
-    want = int(TARGET * OVERSAMPLE)
+    want = 300 if SMOKE else int(TARGET * OVERSAMPLE)
     selected, summary = {}, {}
     for arm, ok in ARMS.items():
         for lang, ids in sorted(by_lang.items()):
@@ -63,6 +67,8 @@ def main():
     seen, written = set(), {arm: 0 for arm in ARMS}
     with open(GEN) as fh:
         for n, line in enumerate(fh, 1):
+            if GEN_LINES and n > GEN_LINES:
+                break
             if n % 1_000_000 == 0:
                 print(f"  gen rows read: {n:,} ({time.time()-t0:.0f}s)", flush=True)
             # cheap pre-check before parsing 3 KB of JSON

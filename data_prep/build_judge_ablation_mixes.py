@@ -17,7 +17,9 @@ import pyarrow.parquet as pq
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_mixes as bm  # noqa: E402
 
-D = f"{bm.ROOT}/datasets/prelude_ratio_study/judge_ablation"
+SMOKE = os.environ.get("JA_SMOKE") == "1"
+D = f"{bm.ROOT}/datasets/prelude_ratio_study/judge_ablation" + ("_smoke" if SMOKE else "")
+SUFFIX = "-smoke" if SMOKE else ""
 ARMS = ["nojudge", "rejected", "strict"]
 EU35 = ("bg bs ca cs da de el es et eu fi fr ga gl hr hu is it ka lt lv mk mt nl no pl pt ro sk sl sq sr sv tr uk").split()
 assert len(EU35) == 35
@@ -65,9 +67,9 @@ def main():
         for arm in ARMS:
             assert os.path.exists(f"{D}/{arm}.dedup_embed.jsonl"), f"{arm}: dedupe output missing"
             for lang in eu35:
-                bm.build_pool(f"synthetic_{arm}/{lang}", rows_of(arm, lang), pool)
+                bm.build_pool(f"synthetic_{arm}{SUFFIX}/{lang}", rows_of(arm, lang), pool)
     for arm in ARMS:
-        name = f"prelude-base-sft_en-excellent-instruct-75pct_eu-synthetic-35lang-{arm}"
+        name = f"prelude-base-sft_en-excellent-instruct-75pct_eu-synthetic-35lang-{arm}{SUFFIX}"
         if os.path.exists(f"{bm.OUT}/mixes/{name}.parquet"):
             print(f"{name}: already built", flush=True); continue
         print(build_mix(name, "excellent_instruct", 0.75, f"synthetic_{arm}", eu35, cap), flush=True)
@@ -75,7 +77,7 @@ def main():
     report = {}
     for arm in ARMS:
         for lang in eu35:
-            n = pq.read_metadata(f"{bm.OUT}/pools/synthetic_{arm}/{lang}.parquet").num_rows
+            n = pq.read_metadata(f"{bm.OUT}/pools/synthetic_{arm}{SUFFIX}/{lang}.parquet").num_rows
             report[f"{arm}/{lang}"] = n
     json.dump(report, open(f"{D}/pool_sizes.json", "w"), indent=1)
     low = {k: v for k, v in report.items() if v < 13_831}
