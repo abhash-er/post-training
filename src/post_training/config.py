@@ -227,6 +227,9 @@ class ContainerConfig:
     bind_mounts: list[str] = field(default_factory=list)
     env_file: str | None = None
     path: str = "/usr/local/bin:/usr/bin:/bin"
+    # Directories prepended to PYTHONPATH inside the container, e.g. a `pip install --target` overlay that
+    # pins library versions the image does not ship (LUMI: match the MN5 trl/transformers/deepspeed versions).
+    extra_pythonpath: list[str] = field(default_factory=list)
 
 
 @dataclass

@@ -116,6 +116,7 @@ def render_trl_container_slurm_script(
     template = env.get_template(_TRL_CONTAINER_TEMPLATE_NAME)
 
     rendered = template.render(
+        extra_pythonpath=config.container.extra_pythonpath,
         # SLURM parameters
         job_name=config.slurm.job_name,
         partition=config.slurm.partition,
