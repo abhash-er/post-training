@@ -20,6 +20,8 @@ container:
     - /opt/cray
     - /usr/lib64/libcxi.so.1
   env_file: env/lumi.env
+  extra_pythonpath:   # exact MN5 library versions (trl 1.15.0, transformers 5.19.0, deepspeed 0.19.7, accelerate 1.15.0,
+    - /pfs/lustrep1/scratch/project_462001516/abhasjha/prelude-sft-ablations/overlays/mn5-match   # liger 0.8.4, hub 1.33.0) on the image's ROCm torch
 
 model:
   name_or_path: "/pfs/lustrep3/scratch/project_465002530/users/luomajou/oellm-long-ctx/output-prelude-anneal300b-256k-rope20m-cont/hf-checkpoints/prelude-anneal300b-256k-rope20m-cont/iter_0500"
